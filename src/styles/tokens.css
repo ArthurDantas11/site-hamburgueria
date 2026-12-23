@@ -1,0 +1,31 @@
+/* Design tokens — Tailwind v4 gera utilitárias (bg-ink, text-amber, font-display, rounded-card…) a partir daqui */
+@theme {
+  /* Cores */
+  --color-ink: #0f0d0b;
+  --color-surface: #1a1613;
+  --color-surface-2: #241e19;
+  --color-line: #342b24;
+  --color-cream: #f4ece1;
+  --color-muted: #a89a8b;
+  --color-amber: #f2a93b;
+  --color-amber-dark: #d98c1c;
+  --color-ember: #b8402a; /* vermelho queimado */
+  --color-ember-dark: #962f1d;
+
+  /* Fontes */
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+
+  /* Espaçamentos de seção */
+  --spacing-section: 5rem;
+  --spacing-gutter: 1.25rem;
+
+  /* Bordas */
+  --radius-card: 1rem;
+  --radius-pill: 999px;
+  --radius-control: 0.75rem;
+
+  /* Layout */
+  --container-page: 72rem;
+  --header-height: 4rem;
+}
