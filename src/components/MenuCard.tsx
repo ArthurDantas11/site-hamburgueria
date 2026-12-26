@@ -1,10 +1,30 @@
+import type { KeyboardEvent } from "react";
 import type { MenuItem } from "../types/menu";
 import { formatPrice } from "../lib/format";
 import { Tag } from "./Tag";
 
-export function MenuCard({ item }: { item: MenuItem }) {
+interface MenuCardProps {
+  item: MenuItem;
+  onSelect: (item: MenuItem, triggerEl: HTMLElement) => void;
+}
+
+export function MenuCard({ item, onSelect }: MenuCardProps) {
+  function handleKeyDown(event: KeyboardEvent<HTMLElement>) {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      onSelect(item, event.currentTarget);
+    }
+  }
+
   return (
-    <article className="flex gap-4 rounded-card border border-line bg-surface p-3 sm:flex-col sm:p-4">
+    <article
+      role="button"
+      tabIndex={0}
+      aria-haspopup="dialog"
+      onClick={(event) => onSelect(item, event.currentTarget)}
+      onKeyDown={handleKeyDown}
+      className="flex cursor-pointer gap-4 rounded-card border border-line bg-surface p-3 transition-colors hover:border-amber/70 sm:flex-col sm:p-4"
+    >
       <div className="size-24 shrink-0 overflow-hidden rounded-control bg-surface-2 sm:aspect-[4/3] sm:size-auto">
         {item.image ? (
           <img src={item.image} alt={item.name} loading="lazy" className="size-full object-cover" />

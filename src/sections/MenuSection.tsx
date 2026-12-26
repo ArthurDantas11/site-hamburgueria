@@ -1,13 +1,27 @@
+import { useState } from "react";
 import { Container } from "../components/Container";
 import { SectionHeading } from "../components/SectionHeading";
 import { CategoryFilter } from "../components/CategoryFilter";
 import { SearchInput } from "../components/SearchInput";
 import { MenuCard } from "../components/MenuCard";
+import { ProductModal } from "../components/ProductModal";
+import type { AddProductPayload } from "../data/addons";
 import { menuItems } from "../data/menu";
 import { useMenuFilter } from "../hooks/useMenuFilter";
+import type { MenuItem } from "../types/menu";
+
+interface SelectedProductState {
+  item: MenuItem;
+  triggerEl: HTMLElement;
+}
 
 export function MenuSection() {
   const { category, setCategory, query, setQuery, filtered } = useMenuFilter(menuItems);
+  const [selected, setSelected] = useState<SelectedProductState | null>(null);
+
+  function handleAddProduct(payload: AddProductPayload) {
+    console.log("Adicionar ao pedido:", payload);
+  }
 
   return (
     <section id="cardapio" className="py-section">
@@ -22,7 +36,11 @@ export function MenuSection() {
         {filtered.length > 0 ? (
           <div className="grid gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
             {filtered.map((item) => (
-              <MenuCard key={item.id} item={item} />
+              <MenuCard
+                key={item.id}
+                item={item}
+                onSelect={(clickedItem, triggerEl) => setSelected({ item: clickedItem, triggerEl })}
+              />
             ))}
           </div>
         ) : (
@@ -31,6 +49,16 @@ export function MenuSection() {
           </p>
         )}
       </Container>
+
+      {selected && (
+        <ProductModal
+          key={selected.item.id}
+          item={selected.item}
+          triggerEl={selected.triggerEl}
+          onClose={() => setSelected(null)}
+          onAdd={handleAddProduct}
+        />
+      )}
     </section>
   );
 }
